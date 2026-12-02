@@ -456,3 +456,9 @@ la descripción de las 56 versiones colapsadas, de la más antigua a la más rec
      - Una fila por apertura en la hoja «log_repaso»: entrada, clase, sesión al azar,
        minutos de uso (página visible y tocada en los últimos 2 min) y última actividad.
      - No envía respuestas ni identifica a nadie; corre en todos los repasos.
+
+[70] 2026-12-02 · Claude
+     repaso_extra.html (nuevo): repaso exprés en tres bloques (V/F, numerales romanos, pareados)
+     - Cuenta visitas en «log_repaso» con clase repaso_extra (visitas.js acepta data-clase).
+     - Con «Practicar y enviar», la primera revisión de cada bloque va a la hoja «Repaso»
+       (id A01, B01, C1-1...). Requiere "repaso_extra" en REPASOS_CON_REGISTRO del Apps Script.

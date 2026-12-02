@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repaso exprés · Epidemiología DSPU0014</title>
+<style>
+  :root { --ok:#1b7f3b; --bad:#b3261e; --ink:#1c1c1c; --mut:#5c6370; --line:#d9dce1; --bg:#f6f7f9; --acc:#0b4f8a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 780px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 1.5rem; margin: 8px 0 4px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 4px; color: var(--acc); }
+  h3 { font-size: 1rem; margin: 0 0 6px; }
+  p.sub { color: var(--mut); margin: 0 0 14px; }
+  .item { background:#fff; border:1px solid var(--line); border-left:4px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+  .item.ok { border-left-color: var(--ok); }
+  .item.bad { border-left-color: var(--bad); }
+  .tema { font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; color:var(--mut); }
+  .q { margin: 2px 0 8px; }
+  .opts { display:flex; flex-wrap:wrap; gap:6px 14px; }
+  .opts label { display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; cursor:pointer; }
+  ol.rom { list-style: upper-roman; margin: 6px 0 10px 1.6em; padding:0; }
+  ol.rom li { margin: 3px 0; }
+  .fila { display:grid; grid-template-columns: 1fr minmax(170px, 240px); gap:10px; align-items:center; padding:8px 0; border-top:1px solid var(--line); }
+  .fila:first-of-type { border-top:0; }
+  .fila.ok select { border-color: var(--ok); }
+  .fila.bad select { border-color: var(--bad); }
+  select { width:100%; font:inherit; padding:6px; border:2px solid var(--line); border-radius:6px; background:#fff; }
+  .fb { display:none; margin-top:8px; font-size:.93rem; }
+  .revisado .fb { display:block; }
+  .fb b.ok { color:var(--ok); } .fb b.bad { color:var(--bad); }
+  .barra { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:14px 0 0; }
+  button { font:inherit; padding:9px 16px; border-radius:8px; border:1px solid var(--acc); background:var(--acc); color:#fff; cursor:pointer; }
+  button.sec { background:#fff; color:var(--acc); }
+  .puntaje { font-weight:600; }
+  @media (max-width:560px){ .fila { grid-template-columns: 1fr; } }
+  #aviso small button { padding:2px 10px; }
+</style>
+<script src="config.js"></script>
+<script src="recopilar.js"></script>
+<script src="visitas.js" data-clase="repaso_extra"></script>
+</head>
+<body>
+<main>
+  <h1>Repaso exprés para el examen</h1>
+  <p class="sub">Epidemiología DSPU0014. Tres bloques con formatos distintos a los de alternativas. Responda un bloque y presione Revisar para ver su puntaje y la explicación de cada respuesta.</p>
+  <div id="aviso"></div>
+  <div id="app"></div>
+  <noscript>Esta página necesita JavaScript para revisar las respuestas.</noscript>
+</main>
+
+<script id="datos" type="application/json">
+{
+"vf": [
+ {"t":"Causalidad","q":"En el modelo de Rothman, una causa necesaria es la que aparece en todas las causas suficientes (tortas) de una enfermedad.","a":true,"f":"Si esa causa falta, la enfermedad no ocurre por ninguna vía."},
+ {"t":"Causalidad","q":"En el modelo de Rothman, una causa componente basta por sí sola para producir la enfermedad.","a":false,"f":"Una causa componente es solo una parte de la torta. Lo que basta para producir la enfermedad es la torta completa, que se llama causa suficiente."},
+ {"t":"Causalidad","q":"Un factor que aparece en dos de las tres tortas de una enfermedad es una causa necesaria.","a":false,"f":"Para ser necesaria tendría que estar en todas las tortas. Si está solo en algunas es una causa componente."},
+ {"t":"Causalidad","q":"Medir la exposición antes de que aparezca el desenlace permite cumplir el criterio de secuencia temporal de Bradford Hill.","a":true,"f":"La causa tiene que ocurrir antes que el efecto. Por eso los estudios con seguimiento aportan mejor evidencia en este punto."},
+ {"t":"Causalidad","q":"Que el riesgo aumente a medida que aumenta la dosis de la exposición corresponde al criterio de consistencia.","a":false,"f":"Eso es gradiente dosis-respuesta. Consistencia significa que distintos estudios, en poblaciones distintas, encuentran el mismo resultado."},
+ {"t":"Pruebas diagnósticas","q":"La sensibilidad es la proporción de personas enfermas que la prueba identifica correctamente como positivas.","a":true,"f":"Sensibilidad mira a los enfermos. Especificidad mira a los sanos."},
+ {"t":"Pruebas diagnósticas","q":"Una prueba que identifica correctamente al 55% de las personas sanas tiene alta especificidad.","a":false,"f":"Tiene baja especificidad. El 45% de las personas sanas recibiría un resultado falso positivo."},
+ {"t":"Pruebas diagnósticas","q":"Una prueba con sensibilidad de 95% deja sin detectar a 5 de cada 100 personas enfermas.","a":true,"f":"Esas 5 personas son los falsos negativos."},
+ {"t":"Vigilancia","q":"La presencia habitual y esperada de una enfermedad en una zona se denomina endemia.","a":true,"f":"Endemia es lo habitual. Brote y epidemia son aumentos por sobre lo esperado."},
+ {"t":"Vigilancia","q":"Un aumento de casos por sobre lo esperado que afecta a todo un país se describe mejor como brote.","a":false,"f":"Brote se usa para un aumento localizado, por ejemplo en un colegio o una comuna. Cuando el aumento abarca una región o un país se habla de epidemia."},
+ {"t":"Vigilancia","q":"En farmacovigilancia se notifican las sospechas, sin necesidad de demostrar antes que el medicamento causó el problema.","a":true,"f":"El profesional de farmacia orienta, registra y notifica oportunamente. Evaluar la causalidad viene después y le corresponde al sistema de vigilancia."},
+ {"t":"Método","q":"Comparar la frecuencia de un evento entre dos grupos para evaluar una asociación corresponde a la epidemiología analítica.","a":true,"f":"La fase descriptiva responde qué, quién, dónde y cuándo. La analítica compara grupos para evaluar asociaciones."},
+ {"t":"Método","q":"Cuando un equipo ya tiene sus resultados y discute a qué podrían deberse, está en la etapa de formulación de hipótesis.","a":false,"f":"Está en la etapa de procesamiento, análisis e interpretación de los resultados. La formulación de hipótesis ocurre antes de recolectar los datos."},
+ {"t":"Variables","q":"El número de visitas a urgencia en un año es una variable cuantitativa continua.","a":false,"f":"Es cuantitativa discreta porque es un conteo. No existen 2,5 visitas."},
+ {"t":"Variables","q":"Clasificar el colesterol como normal, limítrofe o alto transforma una medición cuantitativa en una variable cualitativa ordinal.","a":true,"f":"Las categorías tienen un orden, pero ya no son números."},
+ {"t":"Operacionalización","q":"Para medir el consumo de alcohol en el último mes sirve la pregunta: ¿Ha tomado alcohol alguna vez en su vida?","a":false,"f":"Esa pregunta mide consumo alguna vez en la vida. La pregunta tiene que usar el mismo período que el indicador, en este caso los últimos 30 días."},
+ {"t":"Incidencia y prevalencia","q":"La incidencia acumulada se calcula con los casos nuevos en el numerador y las personas en riesgo al inicio en el denominador.","a":true,"f":"Quienes ya tenían la condición al inicio no están en riesgo de ser casos nuevos y salen del denominador."},
+ {"t":"Incidencia y prevalencia","q":"La prevalencia de período incluye a quienes ya tenían la condición al inicio y a quienes la desarrollaron durante el período.","a":true,"f":"Suma casos antiguos y nuevos, y se divide por toda la población."},
+ {"t":"Incidencia y prevalencia","q":"Una incidencia de 45 por 100.000 habitantes en 2023 significa que al terminar 2023 había 45 personas enfermas por cada 100.000 habitantes.","a":false,"f":"Significa que durante 2023 aparecieron 45 casos nuevos por cada 100.000 habitantes. Las personas que viven con la enfermedad en un momento dado corresponden a prevalencia."},
+ {"t":"Letalidad y mortalidad","q":"La letalidad se calcula dividiendo las muertes por una enfermedad por el total de la población.","a":false,"f":"Eso es mortalidad. La letalidad divide las muertes por la enfermedad por el número de personas que tienen esa enfermedad."},
+ {"t":"Asociación","q":"Un RR de 2,0 significa que el riesgo en los expuestos es un 2% mayor que en los no expuestos.","a":false,"f":"Significa que el riesgo en los expuestos es 2 veces el de los no expuestos. El RR es una división, no un porcentaje de aumento."},
+ {"t":"Asociación","q":"Si el riesgo es 30% en un grupo y 20% en otro, la diferencia de riesgos es de 10 puntos porcentuales.","a":true,"f":"Es una resta. Se lee como 10 casos más por cada 100 personas."},
+ {"t":"Asociación","q":"En un estudio transversal, una razón de prevalencias de 2 significa que el riesgo de enfermar es el doble en los expuestos.","a":false,"f":"El estudio transversal mide casos existentes, no casos nuevos. Lo correcto es decir que la prevalencia en los expuestos es 2 veces la de los no expuestos."},
+ {"t":"Asociación","q":"En un estudio de casos y controles, el odds ratio compara las odds de exposición de los casos con las de los controles.","a":true,"f":"Como la selección parte del desenlace, no se puede calcular riesgo ni RR."},
+ {"t":"Valor p","q":"Con α = 0,05, un valor p de 0,04 lleva a rechazar la hipótesis nula.","a":true,"f":"Si p es menor o igual que α, se rechaza la hipótesis nula."},
+ {"t":"Valor p","q":"Un valor p de 0,30 demuestra que los dos tratamientos son equivalentes.","a":false,"f":"Solo indica que no se rechaza la hipótesis nula. No encontrar evidencia de una diferencia es distinto de demostrar que no existe."},
+ {"t":"Valor p","q":"Un valor p menor que α indica que la diferencia encontrada es clínicamente importante.","a":false,"f":"La significancia estadística no dice nada sobre el tamaño ni la importancia práctica de la diferencia."},
+ {"t":"Diseños","q":"En un estudio ecológico la unidad de análisis es el grupo (por ejemplo comunas o países) y no la persona.","a":true,"f":"Hay un solo valor por grupo. Por eso no se sabe qué pasó con cada persona."},
+ {"t":"Diseños","q":"Un estudio que selecciona personas con y sin la enfermedad y luego revisa sus fichas para ver la exposición previa es una cohorte retrospectiva.","a":false,"f":"Es un estudio de casos y controles porque la selección parte del desenlace. La cohorte retrospectiva también usa registros antiguos, pero parte de la exposición."},
+ {"t":"Diseños","q":"Un estudio transversal permite estimar una prevalencia en poco tiempo porque mide una sola vez.","a":true,"f":"No hay seguimiento. Por lo mismo no permite medir incidencia."}
+],
+"rom": [
+ {"t":"Causalidad","stem":"Según el modelo de Rothman, la tuberculosis activa puede producirse por tres causas suficientes. Torta 1: bacilo de Koch, desnutrición y hacinamiento. Torta 2: bacilo de Koch, hacinamiento y uso de fármacos inmunosupresores. Torta 3: bacilo de Koch, desnutrición y diabetes mal controlada.","s":["El bacilo de Koch es una causa necesaria.","El hacinamiento es una causa suficiente.","La desnutrición es una causa componente."],"a":"I y III","f":"El bacilo está en las tres tortas, por eso es causa necesaria. El hacinamiento y la desnutrición están solo en algunas, así que son causas componentes. Causa suficiente es la torta completa, no un factor aislado."},
+ {"t":"Causalidad","stem":"Sobre los puntos de vista de Bradford Hill:","s":["Que el riesgo aumente con la dosis corresponde a consistencia.","Que la exposición ocurra antes que el efecto corresponde a secuencia temporal.","Que exista un mecanismo conocido que explique la relación corresponde a plausibilidad biológica."],"a":"II y III","f":"El aumento del riesgo con la dosis es gradiente dosis-respuesta. Consistencia es que el resultado se repita en distintos estudios y poblaciones."},
+ {"t":"Pruebas diagnósticas","stem":"Una prueba rápida se compara con el examen de referencia. Da positivo en 70 de 100 personas enfermas y da negativo en 98 de 100 personas sanas.","s":["La sensibilidad de la prueba es 98%.","La especificidad de la prueba es 98%.","La prueba genera muchos falsos positivos."],"a":"Solo II","f":"La sensibilidad es 70% (70 de 100 enfermos detectados). La especificidad es 98% (98 de 100 sanos con resultado negativo). Los falsos positivos son solo 2 de cada 100 sanos. El problema de esta prueba son los falsos negativos."},
+ {"t":"Incidencia y prevalencia","stem":"En una residencia viven 250 personas mayores, sin ingresos ni salidas durante el año. El 1 de enero, 50 tenían diabetes. Durante el año se diagnosticó a 30 más.","s":["La prevalencia al 1 de enero fue 20% (50/250).","La incidencia acumulada del año fue 15% (30/200).","La prevalencia de período del año fue 32% (80/250)."],"a":"I, II y III","f":"La incidencia acumulada usa en el denominador solo a quienes estaban en riesgo al inicio, es decir 250 menos 50. La prevalencia de período suma los casos que ya existían y los nuevos, sobre toda la población."},
+ {"t":"Asociación","stem":"En una cohorte, 24 de cada 100 personas expuestas y 8 de cada 100 no expuestas desarrollaron el evento.","s":["El riesgo relativo es 3.","La diferencia de riesgos es de 16 puntos porcentuales.","El riesgo en los expuestos es un 3% mayor que en los no expuestos."],"a":"I y II","f":"RR = 24/8 = 3, es decir el riesgo en los expuestos es 3 veces el de los no expuestos (no un 3% mayor). La diferencia de riesgos es una resta: 24% menos 8% son 16 puntos porcentuales, o 16 casos más por cada 100 expuestos."},
+ {"t":"Diseños","stem":"Para estudiar una malformación congénita muy poco frecuente, un equipo identifica a 50 recién nacidos con la malformación y a 150 sin ella. Luego pregunta a las madres si estuvieron expuestas a un pesticida durante el embarazo.","s":["El diseño es un estudio de casos y controles.","El estudio permite calcular la incidencia de la malformación.","La medida de asociación que corresponde es el odds ratio."],"a":"I y III","f":"La selección parte del desenlace (con y sin malformación) y mira hacia atrás la exposición. Como el equipo decide cuántos casos y controles incluir, no se puede calcular incidencia ni RR. Se calcula el OR."},
+ {"t":"Valor p","stem":"Un estudio compara dos jarabes para la tos. Con α = 0,05 obtiene un valor p de 0,03.","s":["Se rechaza la hipótesis nula.","Hay un 3% de probabilidad de que la hipótesis nula sea verdadera.","El resultado asegura que la diferencia es clínicamente relevante."],"a":"Solo I","f":"Como p es menor que α, se rechaza la hipótesis nula. El valor p no es la probabilidad de que la hipótesis nula sea verdadera, y la significancia estadística no dice si la diferencia importa en la práctica."},
+ {"t":"Prueba bivariada","stem":"Sobre la prueba estadística que corresponde en cada situación:","s":["Comparar el colesterol (distribución normal) entre dos grupos independientes: correlación de Pearson.","Evaluar la asociación entre fumar (sí/no) y tener tos crónica (sí/no) en una muestra grande: chi-cuadrado.","Comparar los días de hospitalización (distribución muy asimétrica) entre dos grupos independientes: U de Mann-Whitney."],"a":"II y III","f":"Para comparar una variable cuantitativa normal entre dos grupos se usa t de Student. Pearson relaciona dos variables cuantitativas. Dos variables categóricas se analizan con chi-cuadrado, y una cuantitativa que no es normal entre dos grupos con U de Mann-Whitney."},
+ {"t":"Ámbitos","stem":"Sobre los ámbitos de la epidemiología:","s":["Describir cuántas personas tienen obesidad en el país y cómo se distribuyen por región, sexo y edad corresponde a epidemiología poblacional.","Identificar qué características de pacientes hospitalizados anticipan un reingreso, para orientar el manejo de cada caso, corresponde a epidemiología clínica.","Estudiar cómo el nivel de ingresos del barrio se relaciona con la mortalidad corresponde a epidemiología genética y molecular."],"a":"I y II","f":"Los ámbitos se distinguen por su objeto y su propósito. Describir la distribución en la población es poblacional. Orientar decisiones sobre pacientes es clínica. Las condiciones de vida y la posición social son objeto de la epidemiología social."},
+ {"t":"Variables","stem":"Sobre la clasificación de variables:","s":["Etapa de una enfermedad (I, II, III o IV): cuantitativa continua.","Número de hijos: cuantitativa continua.","Grupo sanguíneo: cualitativa nominal."],"a":"Solo III","f":"La etapa es cualitativa ordinal (categorías con orden). El número de hijos es cuantitativa discreta (un conteo). El grupo sanguíneo es cualitativa nominal (categorías sin orden)."}
+],
+"par": [
+ {"t":"Diseños","title":"¿Qué diseño es?","opts":["Transversal","Cohorte prospectiva","Cohorte retrospectiva","Casos y controles","Ecológico","Serie de casos"],"rows":[
+  {"q":"Se compara, país por país, el consumo promedio de sal con la tasa de mortalidad por accidente cerebrovascular.","a":"Ecológico"},
+  {"q":"Con registros de 2015 se identifica a trabajadores expuestos y no expuestos a un solvente, y se busca en sus fichas quiénes desarrollaron daño hepático hasta 2025.","a":"Cohorte retrospectiva"},
+  {"q":"Se selecciona a 80 personas con cáncer gástrico y a 160 sin él, y se les pregunta por su consumo pasado de alimentos ahumados.","a":"Casos y controles"},
+  {"q":"Se encuesta una sola vez a una muestra de escolares para saber cuántos usan lentes actualmente.","a":"Transversal"},
+  {"q":"Se recluta hoy a personas sin hipertensión, se registra su consumo de café y se las controla cada año durante 10 años.","a":"Cohorte prospectiva"},
+  {"q":"Se describe en detalle a 6 pacientes que presentaron una reacción poco habitual a un medicamento nuevo, sin grupo de comparación.","a":"Serie de casos"}],
+  "f":"Pregunta clave: ¿desde dónde parte la selección? Desde la exposición es cohorte. Desde el desenlace es casos y controles. Si se mide todo una sola vez es transversal. Si hay un solo valor por grupo es ecológico."},
+ {"t":"Medidas","title":"¿Qué medida se está calculando?","opts":["Prevalencia puntual","Incidencia acumulada","Letalidad","Mortalidad","Riesgo relativo","Odds ratio","Razón de prevalencias","Diferencia de riesgos"],"rows":[
+  {"q":"Casos nuevos durante un año ÷ personas en riesgo al inicio del año","a":"Incidencia acumulada"},
+  {"q":"Personas con la condición hoy ÷ población total hoy","a":"Prevalencia puntual"},
+  {"q":"Muertes por la enfermedad ÷ personas con esa enfermedad","a":"Letalidad"},
+  {"q":"Muertes por la enfermedad ÷ población total","a":"Mortalidad"},
+  {"q":"Riesgo en expuestos − riesgo en no expuestos","a":"Diferencia de riesgos"},
+  {"q":"Riesgo en expuestos ÷ riesgo en no expuestos","a":"Riesgo relativo"},
+  {"q":"Odds de exposición en casos ÷ odds de exposición en controles","a":"Odds ratio"},
+  {"q":"Prevalencia en expuestos ÷ prevalencia en no expuestos","a":"Razón de prevalencias"}],
+  "f":"Fíjese siempre en el denominador y en si la operación es una división o una resta. RR va con cohorte, OR con casos y controles y razón de prevalencias con transversal."},
+ {"t":"Causalidad","title":"¿Qué punto de vista de Bradford Hill es?","opts":["Secuencia temporal","Fuerza de asociación","Consistencia","Gradiente dosis-respuesta","Plausibilidad biológica","Analogía"],"rows":[
+  {"q":"Estudios hechos en distintos países y poblaciones encuentran el mismo resultado.","a":"Consistencia"},
+  {"q":"A más cigarrillos diarios, mayor riesgo de cáncer de pulmón.","a":"Gradiente dosis-respuesta"},
+  {"q":"La exposición se midió antes de que apareciera la enfermedad.","a":"Secuencia temporal"},
+  {"q":"El riesgo relativo observado fue de 9.","a":"Fuerza de asociación"},
+  {"q":"Se conoce un mecanismo en el organismo que explica cómo la exposición produce el daño.","a":"Plausibilidad biológica"},
+  {"q":"Ya se sabe que otro fármaco de la misma familia produce un efecto similar.","a":"Analogía"}],
+  "f":"De todos, la secuencia temporal es el único indispensable: la causa tiene que venir antes que el efecto."},
+ {"t":"Vigilancia","title":"¿Endemia, brote, epidemia o pandemia?","opts":["Endemia","Brote","Epidemia","Pandemia"],"rows":[
+  {"q":"Casos de hepatitis A por sobre lo esperado entre personas que almorzaron en el mismo casino de una empresa.","a":"Brote"},
+  {"q":"Presencia habitual y esperada, año tras año, de casos de una enfermedad en una zona.","a":"Endemia"},
+  {"q":"Aumento de casos de influenza muy por sobre lo esperado en todo el país durante un invierno.","a":"Epidemia"},
+  {"q":"Propagación de una enfermedad nueva a varios continentes al mismo tiempo.","a":"Pandemia"}],
+  "f":"Lo que cambia es si los casos superan lo esperado y qué tan extenso es el territorio afectado."},
+ {"t":"Variables","title":"¿Qué tipo de variable es?","opts":["Cualitativa nominal","Cualitativa ordinal","Cuantitativa discreta","Cuantitativa continua"],"rows":[
+  {"q":"Comuna de residencia","a":"Cualitativa nominal"},
+  {"q":"Número de medicamentos que usa una persona","a":"Cuantitativa discreta"},
+  {"q":"Peso en kilogramos","a":"Cuantitativa continua"},
+  {"q":"Dolor clasificado como leve, moderado o severo","a":"Cualitativa ordinal"},
+  {"q":"Tipo de previsión de salud (Fonasa, Isapre u otra)","a":"Cualitativa nominal"},
+  {"q":"Glicemia en mg/dL","a":"Cuantitativa continua"}],
+  "f":"Un conteo es discreta. Una medición que admite decimales es continua. Categorías con orden son ordinales y sin orden son nominales."},
+ {"t":"Método","title":"¿En qué etapa del método está el equipo?","opts":["Identificación y planteamiento del problema","Formulación de hipótesis","Planificación del estudio","Recolección de los datos","Procesamiento, análisis e interpretación de los resultados"],"rows":[
+  {"q":"El equipo define que medirá adherencia como el retiro de al menos el 80% de las dosis en seis meses.","a":"Planificación del estudio"},
+  {"q":"Encuestadores aplican el cuestionario en las farmacias seleccionadas.","a":"Recolección de los datos"},
+  {"q":"Con los resultados en mano, el equipo discute a qué podría deberse el aumento que observó.","a":"Procesamiento, análisis e interpretación de los resultados"},
+  {"q":"Antes de medir, el equipo plantea que el nuevo envase reducirá los errores de dispensación.","a":"Formulación de hipótesis"},
+  {"q":"El equipo nota que nadie sabe cuántas personas mayores se automedican en la comuna y decide investigarlo.","a":"Identificación y planteamiento del problema"}],
+  "f":"Proponer una explicación antes de tener datos es formular una hipótesis. Proponer explicaciones para un resultado ya obtenido es interpretar. Definir cómo se medirá una variable (operacionalizar) es parte de la planificación."},
+ {"t":"Prueba bivariada","title":"¿Qué prueba estadística corresponde?","opts":["Chi-cuadrado","t de Student","U de Mann-Whitney","ANOVA","Correlación de Pearson","Correlación de Spearman"],"rows":[
+  {"q":"Sexo (hombre/mujer) y adherencia al tratamiento (sí/no), en una muestra grande","a":"Chi-cuadrado"},
+  {"q":"Presión sistólica (distribución normal) entre dos grupos independientes","a":"t de Student"},
+  {"q":"Días de hospitalización (distribución muy asimétrica) entre dos grupos independientes","a":"U de Mann-Whitney"},
+  {"q":"Colesterol (distribución normal) entre tres grupos de dieta","a":"ANOVA"},
+  {"q":"Relación entre edad y presión sistólica, ambas con distribución normal","a":"Correlación de Pearson"},
+  {"q":"Relación entre dos variables cuantitativas que no distribuyen normal","a":"Correlación de Spearman"}],
+  "f":"Dos preguntas: ¿de qué tipo son las dos variables? y ¿la cuantitativa distribuye normal? Clasificar una variable en categorías (bajo/alto) la vuelve cualitativa."},
+ {"t":"Pruebas diagnósticas","title":"Pruebas diagnósticas","opts":["Sensibilidad","Especificidad","Falso positivo","Falso negativo"],"rows":[
+  {"q":"Proporción de personas enfermas con resultado positivo","a":"Sensibilidad"},
+  {"q":"Proporción de personas sanas con resultado negativo","a":"Especificidad"},
+  {"q":"Persona sana con resultado positivo","a":"Falso positivo"},
+  {"q":"Persona enferma con resultado negativo","a":"Falso negativo"}],
+  "f":"Baja sensibilidad significa muchos falsos negativos. Baja especificidad significa muchos falsos positivos."}
+]
+}
+</script>
+
+<script>
+const D = JSON.parse(document.getElementById('datos').textContent);
+const ROM_OPTS = ['Solo I','Solo II','Solo III','I y II','I y III','II y III','I, II y III'];
+const app = document.getElementById('app');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const radios = (name, opts) => '<div class="opts">' + opts.map(o =>
+  `<label><input type="radio" name="${name}" value="${esc(o)}"> ${esc(o)}</label>`).join('') + '</div>';
+
+function bloque(id, titulo, instr, cuerpo) {
+  const s = document.createElement('section');
+  s.id = id;
+  s.innerHTML = `<h2>${titulo}</h2><p class="sub">${instr}</p>${cuerpo}
+    <div class="barra"><button type="button" data-rev="${id}">Revisar</button>
+    <button type="button" class="sec" data-reset="${id}">Reiniciar bloque</button>
+    <span class="puntaje" aria-live="polite"></span></div>`;
+  app.appendChild(s);
+}
+
+bloque('vf', 'Bloque A · Verdadero o falso',
+  'Marque V o F en cada afirmación.',
+  D.vf.map((it, i) => `<div class="item" data-i="${i}"><div class="tema">${esc(it.t)}</div>
+    <p class="q">${i + 1}. ${esc(it.q)}</p>${radios('vf' + i, ['Verdadero', 'Falso'])}<div class="fb"></div></div>`).join(''));
+
+bloque('rom', 'Bloque B · Numerales romanos',
+  'Lea las tres afirmaciones y marque cuáles son correctas.',
+  D.rom.map((it, i) => `<div class="item" data-i="${i}"><div class="tema">${esc(it.t)}</div>
+    <p class="q">${i + 1}. ${esc(it.stem)}</p><ol class="rom">${it.s.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    ${radios('rom' + i, ROM_OPTS)}<div class="fb"></div></div>`).join(''));
+
+bloque('par', 'Bloque C · Términos pareados',
+  'Elija en cada fila la opción que corresponde. Una opción puede usarse más de una vez.',
+  D.par.map((set, i) => `<div class="item" data-i="${i}"><div class="tema">${esc(set.t)}</div><h3>${esc(set.title)}</h3>
+    ${set.rows.map((r, j) => `<div class="fila" data-j="${j}"><label for="p${i}_${j}">${esc(r.q)}</label>
+      <select id="p${i}_${j}"><option value="">Seleccione</option>${set.opts.map(o => `<option>${esc(o)}</option>`).join('')}</select></div>`).join('')}
+    <div class="fb"></div></div>`).join(''));
+
+const marca = (ok, txt) => `<b class="${ok ? 'ok' : 'bad'}">${ok ? 'Correcto.' : txt}</b> `;
+
+// Registro anónimo (recopilar.js, hoja «Repaso», clase repaso_extra): solo la primera revisión de cada bloque,
+// porque al revisar se ven las respuestas correctas. Las que quedan en blanco no se envían.
+// shortcut: id por posición (A07 = bloque A, pregunta 7; C2-5 = bloque C, grupo 2, fila 5); si se reordenan preguntas ya publicadas, los id cambian de pregunta.
+const revisados = new Set();
+
+function revisar(id) {
+  const sec = document.getElementById(id);
+  const enviar = !revisados.has(id);
+  revisados.add(id);
+  let ok = 0, total = 0;
+  sec.querySelectorAll('.item').forEach(el => {
+    const i = +el.dataset.i, fb = el.querySelector('.fb');
+    if (id === 'par') {
+      const set = D.par[i]; let malas = [];
+      el.querySelectorAll('.fila').forEach(f => {
+        const r = set.rows[+f.dataset.j], v = f.querySelector('select').value, bien = v === r.a;
+        if (enviar && v) Recopilar.registrar(`C${i + 1}-${+f.dataset.j + 1}`, set.t, v, bien);
+        total++; if (bien) ok++; else malas.push(`${+f.dataset.j + 1}) ${r.a}`);
+        f.className = 'fila ' + (bien ? 'ok' : 'bad');
+      });
+      el.className = 'item ' + (malas.length ? 'bad' : 'ok');
+      fb.innerHTML = marca(!malas.length, 'Respuestas correctas de las filas con error: ' + esc(malas.join(' · ')) + '.') + esc(set.f);
+    } else {
+      const it = D[id][i], sel = el.querySelector('input:checked');
+      const correcta = id === 'vf' ? (it.a ? 'Verdadero' : 'Falso') : it.a;
+      const bien = !!sel && sel.value === correcta;
+      if (enviar && sel) Recopilar.registrar((id === 'vf' ? 'A' : 'B') + String(i + 1).padStart(2, '0'), it.t, sel.value, bien);
+      total++; if (bien) ok++;
+      el.className = 'item ' + (bien ? 'ok' : 'bad');
+      fb.innerHTML = marca(bien, (sel ? 'Incorrecto.' : 'Sin responder.') + ' La respuesta es ' + esc(correcta) + '.') + esc(it.f);
+    }
+  });
+  if (enviar) Recopilar.terminar();
+  sec.classList.add('revisado');
+  sec.querySelector('.puntaje').textContent = `Puntaje: ${ok} de ${total} (${Math.round(100 * ok / total)}%)`;
+}
+
+function reiniciar(id) {
+  const sec = document.getElementById(id);
+  sec.classList.remove('revisado');
+  sec.querySelectorAll('input').forEach(x => x.checked = false);
+  sec.querySelectorAll('select').forEach(x => x.selectedIndex = 0);
+  sec.querySelectorAll('.item').forEach(x => x.className = 'item');
+  sec.querySelectorAll('.fila').forEach(x => x.className = 'fila');
+  sec.querySelector('.puntaje').textContent = '';
+}
+
+app.addEventListener('click', e => {
+  if (e.target.dataset.rev) revisar(e.target.dataset.rev);
+  if (e.target.dataset.reset) reiniciar(e.target.dataset.reset);
+});
+
+// Como en repasar.html: los bloques aparecen después de elegir si se envían las respuestas
+const seguir = () => { app.hidden = Recopilar.aviso('repaso_extra', { recopilar: true }, document.getElementById('aviso'), seguir); };
+seguir();
+</script>
+</body>
+</html>
