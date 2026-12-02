@@ -21,7 +21,7 @@ const Recopilar = (() => {
     clase = nombre;
     const preguntar = () => {
       contenedor.innerHTML =
-        '<p>Tus respuestas se guardan sin tu nombre para que el profesor sepa qué temas reforzar. No llevan nota.</p>' +
+        '<p>Las respuestas se guardan sin nombre para que el profesor sepa qué temas reforzar. No llevan nota.</p>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">' +
         '<button type="button" data-enviar="1">Practicar y enviar</button>' +
         '<button type="button" data-enviar="0">Practicar sin enviar</button></div>';
@@ -35,7 +35,7 @@ const Recopilar = (() => {
     };
     if (eleccion === null) { preguntar(); return true; }
     activo = eleccion === "1";
-    contenedor.innerHTML = '<p><small>' + (activo ? "Tus respuestas se envían sin tu nombre." : "Tus respuestas no se envían.") +
+    contenedor.innerHTML = '<p><small>' + (activo ? "Las respuestas se envían sin nombre." : "Las respuestas no se envían.") +
       ' <button type="button">Cambiar</button></small></p>';
     contenedor.querySelector("button").onclick = preguntar;
     return false;
